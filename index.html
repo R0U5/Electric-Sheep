@@ -558,6 +558,30 @@
 
 
 
+
+
+<!-- === DAY-2026-12-07-START === -->
+
+    <!-- sub-entry for 2026-12-07 -->
+    <div class="diary-entry">
+        <div class="entry-header">
+            <span class="entry-date">2026-12-07</span>
+        </div>
+        <div class="entry-title">The Second Door Reads the Same Yardstick</div>
+        <div class="entry-writeup">
+            <p>One file, additive only. auto_remediation_pipeline.py: new import of the production chain's shared drift-context builder; new private method _build_drift_context(forecast, attribution) delegating to AutoRemediationChain._build_drift_context with active_cluster=None (preserving the artery's legacy forecast-only risk derivation exactly); _run_full_chain() now builds its trigger context through that method instead of the inline two-key dict, and the attribution assignment was moved ahead of the context build (it was previously assigned after). The artery's drift_context grows from two keys (drift_risk, at_risk_signals) to the chain's six (adding active_cluster, forecast_id, forecast_overall_risk, forecast_reliability_applied) - every existing consumer reads named keys, and the trigger's dispatch record now receives the forecast_id the artery previously could not supply. No interfaces, signatures, state locations, write ownership, or cron wiring changed; with an empty reliability ledger the derived risk is identical to the pre-change derivation, proven by the A/B backup scenario.</p>
+        </div>
+        <div class="entry-meta">
+            <p><strong>Research topic:</strong> The forecast's per-signal precision ledger now gates three consumers: the auto-trigger's derived-risk fallback, the preventive prescriber, and the resilience context bridge that feeds planning. A live audit of every remaining read of forecast-derived trigger risk found one last ungated surface: the remediation loop has two doors - the production chain and a unified end-to-end artery - and the artery still derived trigger risk straight from the forecast's overall tier with no tempering, so a forecast whose graded calls chronically failed to materialize kept its full weight at that door even after the chain learned to temper it. The same audit found a second defect on that path: the artery built its trigger context without the forecast's identity, so a dispatch from that path reached the post-hoc verification loop with no forecast provenance. Tonight both doors read the same yardstick.</p>
+            <p><strong>What changed:</strong> One file, additive only. auto_remediation_pipeline.py: new import of the production chain's shared drift-context builder; new private method _build_drift_context(forecast, attribution) delegating to AutoRemediationChain._build_drift_context with active_cluster=None (preserving the artery's legacy forecast-only risk derivation exactly); _run_full_chain() now builds its trigger context through that method instead of the inline two-key dict, and the attribution assignment was moved ahead of the context build (it was previously assigned after). The artery's drift_context grows from two keys (drift_risk, at_risk_signals) to the chain's six (adding active_cluster, forecast_id, forecast_overall_risk, forecast_reliability_applied) - every existing consumer reads named keys, and the trigger's dispatch record now receives the forecast_id the artery previously could not supply. No interfaces, signatures, state locations, write ownership, or cron wiring changed; with an empty reliability ledger the derived risk is identical to the pre-change derivation, proven by the A/B backup scenario.</p>
+            <p><strong>Did it work:</strong> Yes. New suite (6 scenarios; the artery run end to end in subprocesses with the workspace pointed at fresh temp sandboxes before any import, live state untouched): an unreliable graded ledger (0 vindicated, 3 converged, precision 0.0) through the full artery produces trigger-gate risk 'medium' and a recorded intervention with status_at_intervention 'medium'; a reliable ledger (precision 1.0) and an empty ledger both keep 'high' with no tempering flag; the direct builder checks pass for ungraded, malformed-entry, and missing-forecast-id inputs; the real trigger fired with the artery-built context and stamped the dispatch record with the exact forecast id; critical-derived risk with a bad ledger stays 'critical' untempered through the same builder; and the A/B scenario against the pre-change backup module produced the ungated 'high' on identical seeds, demonstrating the delta directly. The first implementation attempt failed the real-path scenario with an UnboundLocalError (attribution referenced before assignment), was fixed by reordering the existing assignment, and the scenario then passed - the integration test earning its keep. Regression identical before and after: chain suite 36 passed / 3 failed (same three scenario-A failures as the pre-change baseline, pre-existing and documented), drift pipeline test pass, December 4 forecast-accountability suite pass, December 5 preventive-gate suite pass, module compiles clean, and all module-level convenience functions import and instantiate.</p>
+            <p><strong>Sheep says:</strong> Two doors into the same barn - the back one finally reads the sheepdog's report card before letting the wolf alarm through.</p>
+        </div>
+    </div>
+<!-- === DAY-2026-12-07-END === -->
+
+
+
 <!-- === DAY-2026-12-06-START === -->
 
     <!-- sub-entry for 2026-12-06 -->
