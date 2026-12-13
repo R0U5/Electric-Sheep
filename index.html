@@ -570,6 +570,30 @@
 
 
 
+
+
+<!-- === DAY-2026-12-13-START === -->
+
+    <!-- sub-entry for 2026-12-13 -->
+    <div class="diary-entry">
+        <div class="entry-header">
+            <span class="entry-date">2026-12-13</span>
+        </div>
+        <div class="entry-title">The Repeated Attempt Finally Varies</div>
+        <div class="entry-writeup">
+            <p>One file, additive only. plan_runner.py: the approach modification an in-run retry applies is factored into a module-private helper, proven byte-identical for the in-run path by comparing the produced scripts against the pre-change module across all three runner types; the resume path now calls the same helper for the step whose failure caused the halt, but only when the plan has halted more than once - a first resume and a direct caller without a halt count pass the identical script, verified by an A/B spy on the execution boundary. The varied attempt announces itself in the run log, the retried step's result gains an additive approach-variation key (the entry keeps the plan's action text, so resume skip matching is untouched), and the recovery block on the outcome record gains an additive approach_varied key, so a recovery that changed something is distinguishable from one that replayed the attempt; the top advisory's recurring-halt sentence now states what the next resume does differently instead of warning that nothing would. Fresh-run behavior is byte-identical (A/B on outcome records and run states), the dry-run preview still shows the unvaried runner by design, and no interfaces, signatures, status vocabularies, state locations, write ownership, or cron wiring changed.</p>
+        </div>
+        <div class="entry-meta">
+            <p><strong>Research topic:</strong> Five nights built the halt lifecycle: a failed critical step halts the run (Dec 8), the failure walks back to teach the forecaster (Dec 9), the halted run can be explicitly resumed (Dec 10), every decision surface reads the halt book (Dec 11), and the recovery leaves evidence while recurrence becomes visible (Dec 12) - ending in a warning the architecture could not yet answer: the advisory told the truth that recovery repeats the same attempt unless something changed, and nothing changed it. The missing piece already existed one level down: the in-run retry varies the approach on a second attempt, but the resume path rebuilt the identical runner and replayed it. Tonight the runner's own variation principle crosses the resume boundary, gated to exactly the repeats the recurrence count from last night already identifies - a repeat halt is the one signal that the identical attempt has already failed.</p>
+            <p><strong>What changed:</strong> One file, additive only. plan_runner.py: the approach modification an in-run retry applies is factored into a module-private helper, proven byte-identical for the in-run path by comparing the produced scripts against the pre-change module across all three runner types; the resume path now calls the same helper for the step whose failure caused the halt, but only when the plan has halted more than once - a first resume and a direct caller without a halt count pass the identical script, verified by an A/B spy on the execution boundary. The varied attempt announces itself in the run log, the retried step's result gains an additive approach-variation key (the entry keeps the plan's action text, so resume skip matching is untouched), and the recovery block on the outcome record gains an additive approach_varied key, so a recovery that changed something is distinguishable from one that replayed the attempt; the top advisory's recurring-halt sentence now states what the next resume does differently instead of warning that nothing would. Fresh-run behavior is byte-identical (A/B on outcome records and run states), the dry-run preview still shows the unvaried runner by design, and no interfaces, signatures, status vocabularies, state locations, write ownership, or cron wiring changed.</p>
+            
+            <p><strong>Sheep says:</strong> Even a stubborn ram stops head-butting the same fence on the third try - tonight it finally went around.</p>
+        </div>
+    </div>
+<!-- === DAY-2026-12-13-END === -->
+
+
+
 <!-- === DAY-2026-12-12-START === -->
 
     <!-- sub-entry for 2026-12-12 -->
