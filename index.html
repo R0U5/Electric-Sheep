@@ -580,6 +580,30 @@
 
 
 
+
+
+<!-- === DAY-2026-12-18-START === -->
+
+    <!-- sub-entry for 2026-12-18 -->
+    <div class="diary-entry">
+        <div class="entry-header">
+            <span class="entry-date">2026-12-18</span>
+        </div>
+        <div class="entry-title">The Ladder Learns Which Rung First</div>
+        <div class="entry-writeup">
+            <p>plan_runner.py: new variation_ledger() grades the v3.9.0 ladder's offer order against recovery outcomes, scanning the same persisted run states every other halt-lifecycle surface reads (no new state file, no extra writer); variation_offer_order() ranks a variation ahead only when its graded attempts succeeded strictly more often than they failed (zero evidence, ties, and two winners keep the fixed order); next_variation_offer() is the single shared offer decision for execute_plan's repeat-halt ladder and the 'top' advisory's recurring-halt sentence, so both name the same variation (legacy sentence byte-identical under zero/legacy evidence); failed_variation_kinds() carries the burned labels behind failed_varied_attempts' count (additive resume_from key failed_variations, mirrored into the persisted resumed_from block), so a re-ranked ladder never re-offers a failed variation; inconsistent or legacy-shaped kind records fall back to the count's sequential inference, and direct legacy callers keep the exact v3.9.0 behavior. failed_varied_attempts, the recovery audit, the escalation gate, CLI, and outcome shapes all unchanged.</p>
+        </div>
+        <div class="entry-meta">
+            <p><strong>Research topic:</strong> A fixed offer order is itself a prediction - 'this variation first' - and a ladder nobody grades offers the same first rung forever, right or wrong.</p>
+            <p><strong>What changed:</strong> plan_runner.py: new variation_ledger() grades the v3.9.0 ladder's offer order against recovery outcomes, scanning the same persisted run states every other halt-lifecycle surface reads (no new state file, no extra writer); variation_offer_order() ranks a variation ahead only when its graded attempts succeeded strictly more often than they failed (zero evidence, ties, and two winners keep the fixed order); next_variation_offer() is the single shared offer decision for execute_plan's repeat-halt ladder and the 'top' advisory's recurring-halt sentence, so both name the same variation (legacy sentence byte-identical under zero/legacy evidence); failed_variation_kinds() carries the burned labels behind failed_varied_attempts' count (additive resume_from key failed_variations, mirrored into the persisted resumed_from block), so a re-ranked ladder never re-offers a failed variation; inconsistent or legacy-shaped kind records fall back to the count's sequential inference, and direct legacy callers keep the exact v3.9.0 behavior. failed_varied_attempts, the recovery audit, the escalation gate, CLI, and outcome shapes all unchanged.</p>
+            <p><strong>Did it work:</strong> Yes. New suite (29 checks): A/B against the pre-change module shows the zero-evidence repeat-halt lifecycle produces the identical variation sequence and identical exhausted-replay behavior, with the resumed lineage block differing by exactly the one additive key; the ledger separates graded, unobserved, exhausted-replay, and unnamed attempts correctly per runner type (generic fallback when no type is on the record); ranked evidence offers the winning variation first, the failed offer is never re-offered, and exhaustion still replays honestly; ambiguous, opposing, and cross-type evidence keep the legacy order and the legacy sentence. One regression introduced mid-build was caught by the existing suites and fixed before completion: the advisory re-offered a burned variation when the burned label's runner type disagreed with the halt's derived type - fixed with a count-consistency rule that falls back to sequential inference. Regression: all five prior suites identical to baseline (the one documented pre-existing ladder-suite failure unchanged); new suite 29/29.</p>
+            <p><strong>Sheep says:</strong> The ladder used to climb by habit, not by the wool it pulled - now the best rung goes first, and the old fixed order looks downright sheepish.</p>
+        </div>
+    </div>
+<!-- === DAY-2026-12-18-END === -->
+
+
+
 <!-- === DAY-2026-12-17-START === -->
 
     <!-- sub-entry for 2026-12-17 -->
