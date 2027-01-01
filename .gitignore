@@ -2,6 +2,7 @@
 # Everything else in this workspace is local-only. Add nothing else.
 /*
 !/index.html
+!/diary.html
 !/CNAME
 !/.gitignore
 !/.nojekyll
